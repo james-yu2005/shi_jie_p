@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Challenge</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script id="challengeData" type="application/json">
+      {{ challenge | tojson }}
+    </script>
+    <script
+      defer
+      src="{{ url_for('static', filename='challenge.js') }}"
+    ></script>
+  </head>
+  <body>
+    <div class="page-shell challenge-shell">
+      <header class="hero challenge-hero">
+        <div>
+          <p class="eyebrow">Daily challenge</p>
+          <h1>Describe today’s image in Chinese.</h1>
+          <p class="hero-copy">
+            Use the scene below as your prompt, write a Chinese description, and
+            receive a score plus targeted improvement suggestions.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-label">Challenge</div>
+          <div class="hero-card-value" id="challengeTitle">
+            {{ challenge.title }}
+          </div>
+          <div class="hero-card-note" id="challengePrompt">
+            {{ challenge.prompt }}
+          </div>
+        </div>
+      </header>
+
+      <main class="challenge-layout">
+        <section class="panel challenge-stage">
+          <div class="panel-header">
+            <div>
+              <h2>Image of the day</h2>
+              <p>Study the scene, then describe it in Chinese.</p>
+            </div>
+            <div class="panel-chip">AI image placeholder</div>
+          </div>
+          <div class="challenge-image-frame" id="challengeImage"></div>
+          <div class="challenge-meta">
+            <div>
+              <span>Scene keywords</span>
+              <strong id="challengeKeywords"
+                >{{ challenge.keywords | join(' · ') }}</strong
+              >
+            </div>
+            <div>
+              <span>Date</span>
+              <strong>{{ challenge.date }}</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel challenge-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Your response</h2>
+              <p>
+                Write in Chinese. The evaluator will score your submission and
+                explain what to improve.
+              </p>
+            </div>
+            <div class="panel-chip panel-chip-soft">AI review hook</div>
+          </div>
+
+          <textarea
+            id="challengeInput"
+            spellcheck="false"
+            aria-label="Chinese description"
+          ></textarea>
+          <div class="challenge-actions">
+            <button
+              class="ghost-button primary-button"
+              id="submitChallenge"
+              type="button"
+            >
+              Submit for review
+            </button>
+            <p class="hint" id="challengeHint">
+              Aim for at least two clear sentences.
+            </p>
+          </div>
+
+          <div class="result-stack challenge-results">
+            <article class="result-card">
+              <div class="result-card-head">
+                <div>
+                  <p class="result-label">Score</p>
+                  <h3 id="scoreTitle">Waiting for submission</h3>
+                </div>
+                <div class="score-ring" id="scoreRing">0</div>
+              </div>
+              <div class="result-body muted-body" id="scoreBody">
+                Submit a Chinese description to see your score, strengths, and
+                improvement tips.
+              </div>
+            </article>
+
+            <article class="result-card">
+              <div class="result-card-head">
+                <div>
+                  <p class="result-label">Feedback</p>
+                  <h3>Strengths and recommendations</h3>
+                </div>
+              </div>
+              <div class="challenge-feedback">
+                <div class="feedback-block">
+                  <h4>Strengths</h4>
+                  <ul id="strengthList" class="challenge-list muted-body">
+                    <li>Complete a submission to see strengths.</li>
+                  </ul>
+                </div>
+                <div class="feedback-block">
+                  <h4>Recommendations</h4>
+                  <ul id="recommendationList" class="challenge-list muted-body">
+                    <li>Recommendations will appear here after scoring.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

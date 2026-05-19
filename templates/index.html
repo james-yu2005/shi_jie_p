@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hanzi Studio</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="page-shell landing-shell">
+      <header class="hero landing-hero">
+        <div>
+          <p class="eyebrow">Chinese practice, two paths</p>
+          <h1>Choose how you want to learn today.</h1>
+          <p class="hero-copy">
+            Use the lookup tool to inspect characters you highlight, or jump
+            into the daily challenge and describe a scene in Chinese for
+            feedback.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-label">Today</div>
+          <div class="hero-card-value">Study mode selector</div>
+          <div class="hero-card-note">
+            One route is for precision lookup. The other is for daily writing
+            practice with scoring and recommendations.
+          </div>
+        </div>
+      </header>
+
+      <main class="landing-grid">
+        <a class="mode-tile" href="{{ url_for('lookup') }}">
+          <div class="mode-tile-top">
+            <span class="mode-badge">01</span>
+            <span class="mode-kicker">Reference tool</span>
+          </div>
+          <h2>Character lookup</h2>
+          <p>
+            Paste Chinese text, highlight any character, and inspect its
+            definition, high-frequency examples, and decomposition.
+          </p>
+          <span class="tile-link">Open lookup</span>
+        </a>
+
+        <a class="mode-tile mode-tile-accent" href="{{ url_for('challenge') }}">
+          <div class="mode-tile-top">
+            <span class="mode-badge">02</span>
+            <span class="mode-kicker">Daily challenge</span>
+          </div>
+          <h2>Describe today’s image</h2>
+          <p>
+            Look at a daily scene, write a Chinese description, and get a score
+            plus improvement tips from the review backend.
+          </p>
+          <span class="tile-link">Start challenge</span>
+        </a>
+      </main>
+    </div>
+  </body>
+</html>

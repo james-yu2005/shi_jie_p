@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Character Lookup</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script defer src="{{ url_for('static', filename='lookup.js') }}"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Paste text. Highlight a character.</p>
+          <h1>Instant Hanzi lookup while you select text.</h1>
+          <p class="hero-copy">
+            Select any character or small subset in the editor and the backend
+            will return the definition, high-frequency examples, and
+            decomposition details. Missing entries fall back to a placeholder
+            message and an AI-search option for later.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-label">Current mode</div>
+          <div class="hero-card-value">Selection-driven analysis</div>
+          <div class="hero-card-note">
+            Try highlighting 爱 or 学 in the sample text.
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel editor-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Text input</h2>
+              <p>Paste or type Chinese text here, then select a character.</p>
+            </div>
+            <div class="panel-chip">Backend: utils.py</div>
+          </div>
+          <textarea id="sourceText" spellcheck="false" aria-label="Text input">
+学习中文很有意思。爱和学都很常见。</textarea
+          >
+          <p class="hint">
+            Highlight text inside the box to send it to the backend.
+          </p>
+        </section>
+
+        <section class="panel results-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Results</h2>
+              <p id="statusText">Highlight a character to inspect it.</p>
+            </div>
+            <div class="panel-chip panel-chip-soft" id="selectionChip">
+              No selection
+            </div>
+          </div>
+
+          <div class="result-stack">
+            <article class="result-card" id="exactCard">
+              <div class="result-card-head">
+                <div>
+                  <p class="result-label">Exact subset</p>
+                  <h3 id="exactTitle">Waiting for selection</h3>
+                </div>
+                <button
+                  class="ghost-button"
+                  id="aiSearchButton"
+                  type="button"
+                  hidden
+                >
+                  AI search coming soon
+                </button>
+              </div>
+              <div id="exactBody" class="result-body muted-body">
+                Select a character to see the dictionary payload.
+              </div>
+            </article>
+
+            <article class="result-card">
+              <div class="result-card-head">
+                <div>
+                  <p class="result-label">Character breakdown</p>
+                  <h3>Per-character details</h3>
+                </div>
+              </div>
+              <div id="characterGrid" class="character-grid muted-body">
+                No selection yet.
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
